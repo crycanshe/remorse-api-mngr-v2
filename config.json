@@ -1,0 +1,34 @@
+{
+  "apiKey": "your-secret-api-key-change-me",
+  "port": "5123",
+  "globalMaxConcurrentAttacks": 10,
+  "servePublic": true,
+  "servers": [
+    {
+      "name": "server1-l4",
+      "host": "",
+      "user": "root",
+      "password": ""
+    }
+  ],
+  "groups": {
+    "l4": {
+      "servers": ["server1-l4"]
+    },
+    "L7": {
+      "servers": ["server1-l4"],
+      "maxConcurrentAttacks": 5
+    }
+  },
+  "methods": {
+    "https-vip": {
+      "command": "screen -dmS {name} ./cyro-tls {target} {duration} 4 f.txt 128"
+    },
+    "https": {
+      "command": "screen -dmS {name} ./cyro-tls {target} {duration} 3 http.txt 128"
+    },
+    "pps": {
+      "command": "screen -dmS {name} ./nudp {target} {port} {duration} 32"
+    },
+  }
+}
